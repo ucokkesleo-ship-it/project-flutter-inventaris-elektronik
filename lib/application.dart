@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/model_application.dart';
+
 void main() {
   runApp(const DataCRUD());
 }
@@ -13,23 +15,23 @@ class DataCRUD extends StatelessWidget {
       title: 'Inventaris Barang (Elektronik)',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.amberAccent),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.cyanAccent),
         useMaterial3: true,
       ),
-      home: DataSiswa(),
+      home: DataElektronik(),
     );
   }
 }
 
 // halaman data siswa
-class DataSiswa extends StatefulWidget {
-  const DataSiswa({super.key});
+class DataElektronik extends StatefulWidget {
+  const DataElektronik({super.key});
 
   @override
-  State<DataSiswa> createState() => _DataSiswaState();
+  State<DataElektronik> createState() => _DataElektronikState();
 }
 
-class _DataSiswaState extends State<DataSiswa> {
+class _DataElektronikState extends State<DataElektronik> {
   final _formKey = GlobalKey<FormState>();
 
   // menyimpan data siswa sementara
@@ -79,7 +81,9 @@ class _DataSiswaState extends State<DataSiswa> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: Text(index == null ? 'Tambah Data Barang' : 'Edit Data Barang'),
+          title: Text(
+            index == null ? 'Tambah Data Barang' : 'Edit Data Barang',
+          ),
           content: SingleChildScrollView(
             child: Form(
               key: _formKey,
@@ -283,7 +287,6 @@ class _DataSiswaState extends State<DataSiswa> {
                         _itemDetail('Kategori', siswa.kategori),
                         _itemDetail('Jumlah', siswa.jumlah.toString()),
                         _itemDetail('Kondisi', siswa.kondisi),
-                        
                       ],
                     ),
                   ),
